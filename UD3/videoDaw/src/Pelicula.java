@@ -61,8 +61,21 @@ public class Pelicula {
         return isAlquilada;
     }
 
-    //Mostrar informacion peliculas
+    //Mostrar informacion peliculas no alquiladas
     public String infoPelicula() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Titulo: ").append(this.titulo).append("\n");
+        sb.append("Codigo: ").append(this.cod).append("\n");
+        sb.append("Genero: ").append(this.genero).append("\n");
+        sb.append("Fecha de registro: ").append(this.fechaRegistro).append("\n");
+        sb.append("Fecha de Baja: ").append(this.fechaBaja).append("\n");
+
+        return sb.toString();
+
+    }
+
+    //Mostrar informacion peliculas alquiladas
+    public String infoPeliculaAlquilada() {
         StringBuilder sb = new StringBuilder();
         sb.append("Titulo: ").append(this.titulo).append("\n");
         sb.append("Codigo: ").append(this.cod).append("\n");
@@ -75,8 +88,9 @@ public class Pelicula {
         return sb.toString();
 
     }
+
     public boolean alquiler(){
-        this.isAlquilada = false;
+        this.isAlquilada = true;
         fechaAlquiler = LocalDateTime.now();
         return isAlquilada;
     }

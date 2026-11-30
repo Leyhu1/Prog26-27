@@ -117,11 +117,16 @@ void main() {
                         System.out.println("Seleccione al cliente que quiere alquilar su pelicula mediante su Numero de socio");
                         int c1 = scanner.nextInt();
 
-                        System.out.println(videoClub.mostarPeliculasRegistradas());
+                        System.out.println(videoClub.mostarPeliculasNoAlquiladas());
                         System.out.println("Seleccione la pelicula para alquilar mediante su Codigo");
                         int p1 = scanner.nextInt();
 
-                        videoClub.alquilarPelicula(c1, p1);
+                        boolean alquilada = videoClub.alquilarPelicula(c1, p1);
+                        if (alquilada) {
+                            System.out.println("Se ha alquilado la pelicula correctamente");
+                        } else {
+                            System.out.println("Esta pelicula ya ha sido alquilada");
+                        }
                     } else {
                         System.out.println("Faltan datos por poner");
                     }

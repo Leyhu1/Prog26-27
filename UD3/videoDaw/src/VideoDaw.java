@@ -87,6 +87,23 @@ public class VideoDaw {
         return sb.toString();
     }
 
+    //Mostrar peliculas No Alquiladas
+    public String mostarPeliculasNoAlquiladas(){
+
+        StringBuilder sb = new StringBuilder();
+        if(this.nPeliculasRegistradas > 0){
+            for(int i=0; i<this.nPeliculasRegistradas;i++){
+                if (peliculasRegistradas[i].isAlquilada() == false){
+                    sb.append(this.peliculasRegistradas[i].infoPelicula()).append("\n");
+                }
+            }
+        }else{
+            sb.append("No hay Peliculas Disponibles");
+        }
+
+        return sb.toString();
+    }
+
     //Metodo registrar una pelicula
     public boolean registrarPelicula(Pelicula p){
 
