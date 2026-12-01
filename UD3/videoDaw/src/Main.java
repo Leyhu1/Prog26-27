@@ -1,6 +1,6 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
+void main(String[] args) {
     System.out.println("Bienvenidos a VideoDaw");
     final String dniPattern = "[0-9]{8}[A-Z]{1}";
     final String cifPattern = "[A-Z]{1}[0-9]{8}";
@@ -121,14 +121,68 @@ void main() {
                         System.out.println("Seleccione la pelicula para alquilar mediante su Codigo");
                         int p1 = scanner.nextInt();
 
-                        boolean alquilada = videoClub.alquilarPelicula(c1, p1);
-                        if (alquilada) {
-                            System.out.println("Se ha alquilado la pelicula correctamente");
+                        if(videoClub.posicionPelicula(p1).isAlquilada() == false){
+
+
+                            videoClub.alquilarPelicula(c1, p1);
+                            videoClub.posicionCliente(c1).addPelicula
+                                    (videoClub.posicionPelicula(p1));
+
+
+                            System.out.println("se a alquilado correctamente esta pelicula");
                         } else {
                             System.out.println("Esta pelicula ya ha sido alquilada");
                         }
                     } else {
                         System.out.println("Faltan datos por poner");
+                    }
+                } else {
+                    System.out.println("No se ha registrado el Videoclub, registralo primero");
+                }
+                break;
+            case "5":
+                if (videoClub != null){
+                    if (nuevoCliente != null && nuevaPelicula != null) {
+                        scanner = new Scanner(System.in);
+                        System.out.println(videoClub.mostarClientesRegistrados());
+                        System.out.println("Seleccione al cliente que quiere devolver su pelicula mediante su Numero de socio");
+                        int c1 = scanner.nextInt();
+
+                        System.out.println(videoClub.posicionCliente(c1).mostrarPeliculasAlquiladas());
+                        System.out.println("Seleccione la pelicula para devolver mediante su Codigo");
+                        int p1 = scanner.nextInt();
+
+                        if(videoClub.posicionPelicula(p1).isAlquilada() == true){
+
+
+                            videoClub.devolverPelicula(c1, p1);
+                            videoClub.posicionCliente(c1).quitarPelicula
+                                    (videoClub.posicionPelicula(p1));
+
+
+                            System.out.println("se a devuelto correctamente esta pelicula");
+                        } else {
+                            System.out.println("Ya has devuelto esta pelicula");
+                        }
+                    } else {
+                        System.out.println("Faltan datos por poner");
+                    }
+                } else {
+                    System.out.println("No se ha registrado el Videoclub, registralo primero");
+                }
+                break;
+
+            case "6":
+                if (videoClub != null){
+                    if (nuevoCliente != null) {
+                        scanner = new Scanner(System.in);
+                        System.out.println(videoClub.mostarClientesRegistrados());
+                        System.out.println("Seleccione al cliente que quiere dar de baja mediante su Numero de socio");
+                        int c1 = scanner.nextInt();
+                        videoClub.darBajaCliente(nuevoCliente, c1);
+                        System.out.println("el cliente a sido dado de baja correctamente");
+                    } else {
+                        System.out.println("no se ha registrado ningun cliente todavia");
                     }
                 } else {
                     System.out.println("No se ha registrado el Videoclub, registralo primero");
