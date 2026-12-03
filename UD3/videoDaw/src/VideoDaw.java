@@ -76,7 +76,7 @@ public class VideoDaw {
     public String mostarClientesRegistrados(){
 
         StringBuilder sb = new StringBuilder();
-        if(this.nClientesRegistrados > 0){
+        if(clientesRegistrados != null){
             for(int i=0; i<this.nClientesRegistrados;i++){
                 sb.append(this.clientesRegistrados[i].infoClientes()).append("\n");
             }
@@ -171,9 +171,9 @@ public class VideoDaw {
     }
 
     //Metodo dar de baja a un cliente
-    public boolean darBajaCliente(Cliente nuevoCliente, int c1){
+    public boolean darBajaCliente(Cliente cliente, int c1){
         boolean quitarCliente = false;
-        if (nuevoCliente != null){
+        if (cliente != null){
             this.clientesRegistrados[nClientesRegistrados] = null;
             for (int i = 0; i < nClientesRegistrados; i++){
                 this.clientesRegistrados[nClientesRegistrados - 1] = this.clientesRegistrados[i];

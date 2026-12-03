@@ -38,8 +38,8 @@ public class Cliente {
         return nombre;
     }
 
-    public String getNumSocio(){
-        return String.format("S-0%s",this.numSocio);
+    public int getNumSocio(){
+        return numSocio;
     }
 
     public String getDireccion(){
@@ -67,7 +67,7 @@ public class Cliente {
         sb.append("Fecha de Nacimiento: ").append(this.fechaNacimiento).append("\n");
         sb.append("Fecha de Baja del cliente: ").append(this.fechaBajaCliente).append("\n");
         sb.append("Peliculas Alquiladas: ").append(this.ultPeliculasAlquiladas).append("\n");
-        sb.append("Numero de Socio: ").append(this.numSocio).append("\n");
+        sb.append("Numero de Socio: ").append(String.format("S-0%s",this.numSocio)).append("\n");
 
         return sb.toString();
 

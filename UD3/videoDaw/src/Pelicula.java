@@ -33,8 +33,8 @@ public class Pelicula {
 
 
     //getter y setter
-    public String getCod(){
-        return String.format("P-0%s",this.cod);
+    public int getCod(){
+        return cod;
     }
 
     public String getTitulo(){
@@ -78,7 +78,7 @@ public class Pelicula {
     public String infoPeliculaAlquilada() {
         StringBuilder sb = new StringBuilder();
         sb.append("Titulo: ").append(this.titulo).append("\n");
-        sb.append("Codigo: ").append(this.cod).append("\n");
+        sb.append("Codigo: ").append(String.format("P-0%s",this.cod)).append("\n");
         sb.append("Genero: ").append(this.genero).append("\n");
         sb.append("Fecha de registro: ").append(this.fechaRegistro).append("\n");
         sb.append("Fecha de Baja: ").append(this.fechaBaja).append("\n");
