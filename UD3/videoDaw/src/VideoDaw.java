@@ -104,7 +104,7 @@ public class VideoDaw {
         return sb.toString();
     }
 
-    //Mostrar peliculas No Alquiladas
+    //Mostrar peliculas Alquiladas
     public String mostarPeliculasAlquiladas(){
 
         StringBuilder sb = new StringBuilder();
@@ -171,9 +171,9 @@ public class VideoDaw {
     }
 
     //Metodo dar de baja a un cliente
-    public boolean darBajaCliente(Cliente cliente, int c){
+    public boolean darBajaCliente(Cliente nuevoCliente, int c1){
         boolean quitarCliente = false;
-        if (cliente != null){
+        if (nuevoCliente != null){
             this.clientesRegistrados[nClientesRegistrados] = null;
             for (int i = 0; i < nClientesRegistrados; i++){
                 this.clientesRegistrados[nClientesRegistrados - 1] = this.clientesRegistrados[i];
@@ -187,9 +187,9 @@ public class VideoDaw {
     }
 
     //Metodo dar de baja a una pelicula
-    public boolean darBajaPelicula(Pelicula pelicula, int p){
+    public boolean darBajaPelicula(Pelicula nuevaPelicula, int p1){
         boolean quitarPelicula = false;
-        if (p >= 0 && p < nPeliculasRegistradas){
+        if (p1 >= 0 && p1 < nPeliculasRegistradas){
             this.peliculasRegistradas[nPeliculasRegistradas] = null;
             for (int i = 0; i < nPeliculasRegistradas; i++){
                 this.peliculasRegistradas[nPeliculasRegistradas - 1] = this.peliculasRegistradas[i];

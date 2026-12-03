@@ -78,7 +78,7 @@ public class Cliente {
         StringBuilder sb = new StringBuilder();
         if(this.ultPeliculasAlquiladas > 0){
             for(int i=0; i<this.ultPeliculasAlquiladas;i++){
-                sb.append(this.peliculasAlquiladas[i].infoPelicula()).append("\n");
+                sb.append(this.peliculasAlquiladas[i].infoPeliculaAlquilada()).append("\n");
             }
         }else{
             sb.append("No hay Peliculas alquiladas");

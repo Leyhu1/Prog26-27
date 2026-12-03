@@ -11,12 +11,10 @@ void main(String[] args) {
     Cliente nuevoCliente = null;
     Pelicula nuevaPelicula = null;
     do {
-        scanner = new Scanner(System.in);
         String [] opciones = {"1. Crear y registrar VideoClub en la franquicia.", "2. Registrar película en videoclub.", "3. Crear y registrar cliente en videoclub.", "4.  Alquilar película.",
                 "5. Devolver película.", "6. Dar de baja cliente.", "7. Dar de baja película.", "8. Salir"};
 
         opcion = MiUtils.generarMenuOpciones(opciones);
-        opcion = scanner.nextLine();
         switch (opcion){
             case "1":
                 String cif = MiUtils.comprobarPatronRepetidamente(cifPattern, "Introduzca el CIF del Videoclub");
@@ -173,21 +171,33 @@ void main(String[] args) {
                 break;
 
             case "6":
-                if (videoClub != null){
-                    if (nuevoCliente != null) {
-                        scanner = new Scanner(System.in);
+                if (videoClub != null && nuevoCliente != null){
                         System.out.println(videoClub.mostarClientesRegistrados());
                         System.out.println("Seleccione al cliente que quiere dar de baja mediante su Numero de socio");
                         int c1 = scanner.nextInt();
                         videoClub.darBajaCliente(nuevoCliente, c1);
                         System.out.println("el cliente a sido dado de baja correctamente");
-                    } else {
-                        System.out.println("no se ha registrado ningun cliente todavia");
-                    }
                 } else {
-                    System.out.println("No se ha registrado el Videoclub, registralo primero");
+                    System.out.println("Faltan Datos");
                 }
                 break;
+            case "7":
+                if (videoClub != null && nuevaPelicula != null){
+                        scanner = new Scanner(System.in);
+                        System.out.println(videoClub.mostarPeliculasNoAlquiladas());
+                        System.out.println("Seleccione la pelicula que quiere dar de baja mediante su Codigo");
+                        int p1 = scanner.nextInt();
+                        videoClub.darBajaPelicula(nuevaPelicula, p1);
+                        System.out.println("la pelicula a sido dada de baja correctamente");
+                } else {
+                    System.out.println("Faltan Datos");
+                }
+                break;
+            case "8":
+                System.out.println("Gracias por usar VideoDaw");
+                break;
+            default:
+                System.out.println("Por favor, elige una de las siguientes opciones");
         }
 
     }while (!opcion.equalsIgnoreCase("8"));
