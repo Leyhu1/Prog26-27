@@ -181,6 +181,9 @@ public class VideoDaw {
         return estado;
     }
 
+    public String mostrarInfoVideoDaw(){
+        return this.toString();
+    }
 
 
     @Override
