@@ -58,6 +58,19 @@ public class Cliente {
         this.fechaBaja = fechaBaja;
     }
 
+    public boolean tienePeliculasAlquiladas(){
+        boolean tienePeliculasAlquiladas = false;
+        if (this.numPeliculasAlquiladas > 0){
+            for (int i = 0; i < this.numPeliculasAlquiladas; i++){
+                if (this.peliculasAlquiladas[i].isAlquilada()){
+                    tienePeliculasAlquiladas = true;
+                    return tienePeliculasAlquiladas;
+                }
+            }
+        }
+        return tienePeliculasAlquiladas;
+    }
+
     @Override
     public String toString() {
         final StringBuilder sb = new StringBuilder();

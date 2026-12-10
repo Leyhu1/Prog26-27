@@ -1,5 +1,7 @@
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
 public class VideoDaw {
@@ -41,8 +43,23 @@ public class VideoDaw {
         this.direccion = direccion;
     }
 
-    public boolean alquilarPelicula(Pelicula pelicula){
-        return true;
+    public boolean alquilarPelicula(Pelicula pelicula, Cliente cliente){
+        boolean alquilado = false;
+        if (pelicula != null && cliente != null){
+            int index = this.buscarPeliculaCodigo(pelicula);
+            int indexCliente = this.buscarClienteDni(cliente);
+            if (index != -1 && indexCliente != -1){
+                if (!this.peliculasRegistradas[index].isAlquilada() && this.peliculasRegistradas[index].getFechaBaja() != null){
+                    this.peliculasRegistradas[index].setAlquilada(true);
+                    this.peliculasRegistradas[index].setFechaAlquiler(LocalDateTime.now());
+
+                    this.clientesRegistrados[indexCliente].alquilarPelicula(this.peliculasRegistradas[index]);
+
+                    alquilado = true;
+                }
+            }
+        }
+        return alquilado;
     }
 
     public boolean registrarPelicula(Pelicula pelicula){
@@ -62,6 +79,19 @@ public class VideoDaw {
         return true;
     }
 
+    private int buscarClienteDni(Cliente cliente) {
+        int index = -1;
+        if( this.contadorClientes > 0 ) {
+            for (int i = 0; i < this.contadorClientes; i++) {
+                if(this.clientesRegistrados[i].getDni().equalsIgnoreCase(cliente.getDni())) {
+                    index = i;
+                    break;
+                }
+            }
+        }
+        return index;
+    }
+
     public int buscarPeliculaCodigo(Pelicula pelicula){
         int index = -1;
         if (pelicula != null) {
@@ -76,8 +106,24 @@ public class VideoDaw {
         return index;
     }
 
-    public boolean devolverePelicula(Pelicula pelicula){
-        return true;
+    public boolean devolverePelicula(Pelicula pelicula, Cliente cliente){
+        boolean devolver = false;
+        if (pelicula != null && cliente != null){
+            int index = this.buscarPeliculaCodigo(pelicula);
+            int indexCliente = this.buscarClienteDni(cliente);
+            if (index != -1 && indexCliente != -1){
+                if (this.peliculasRegistradas[index].isAlquilada() && this.peliculasRegistradas[index].getFechaBaja() != null){
+                    long fechaAlquiler = this.peliculasRegistradas[index].getFechaAlquiler().toEpochSecond(ZoneOffset.UTC);
+                    long fechaActual = LocalDateTime.now().toEpochSecond(ZoneOffset.UTC);
+                    if (fechaActual - fechaAlquiler < 172800){
+                        this.peliculasRegistradas[index].setAlquilada(false);
+                        this.peliculasRegistradas[index].setFechaAlquiler(null);
+                        devolver = true;
+                    }
+                }
+            }
+        }
+        return devolver;
     }
 
     public boolean registrarCliente(Cliente cliente){
@@ -108,11 +154,31 @@ public class VideoDaw {
     }
 
     public boolean bajaCliente(Cliente cliente){
-        return true;
+        boolean estado = false;
+        if (cliente != null){
+            int index = this.buscarClienteDni(cliente);
+            if (index != -1){
+                if (this.clientesRegistrados[index].tienePeliculasAlquiladas() == false) {
+                    this.clientesRegistrados[index].setFechaBaja(LocalDate.now());
+                    estado = true;
+                }
+            }
+        }
+        return estado;
     }
 
     public boolean bajaPelicula(Pelicula pelicula){
-        return true;
+        boolean estado = false;
+        if (pelicula != null){
+            int index = this.buscarPeliculaCodigo(pelicula);
+            if (index != -1){
+                if (this.peliculasRegistradas[index].isAlquilada() == false) {
+                    this.peliculasRegistradas[index].setFechaBaja(LocalTime.now());
+                    estado = true;
+                }
+            }
+        }
+        return estado;
     }
 
 
