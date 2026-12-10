@@ -1,0 +1,3 @@
+public enum Genero {
+    ACCION, AVENTURA, DEPORTES, RPG, ESTRATEGIA
+}
